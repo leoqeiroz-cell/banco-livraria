@@ -1,0 +1,47 @@
+{
+  "scripts": [
+    "etapa3/01_laboratorio.sql"
+  ],
+  "casos": [
+    {
+      "descricao": "usuario: quatro registros após exclusão",
+      "sql": "SELECT COUNT(*) FROM lerbem_etapa3_demo.usuario",
+      "esperado": "4"
+    },
+    {
+      "descricao": "cliente: quatro registros após exclusão",
+      "sql": "SELECT COUNT(*) FROM lerbem_etapa3_demo.cliente",
+      "esperado": "4"
+    },
+    {
+      "descricao": "livro: quatro registros após exclusão",
+      "sql": "SELECT COUNT(*) FROM lerbem_etapa3_demo.livro",
+      "esperado": "4"
+    },
+    {
+      "descricao": "venda: quatro registros após exclusão",
+      "sql": "SELECT COUNT(*) FROM lerbem_etapa3_demo.venda",
+      "esperado": "4"
+    },
+    {
+      "descricao": "item_venda: quatro registros após exclusão",
+      "sql": "SELECT COUNT(*) FROM lerbem_etapa3_demo.item_venda",
+      "esperado": "4"
+    },
+    {
+      "descricao": "mov_estoque: quatro registros após exclusão",
+      "sql": "SELECT COUNT(*) FROM lerbem_etapa3_demo.mov_estoque",
+      "esperado": "4"
+    },
+    {
+      "descricao": "Total de venda consistente",
+      "sql": "SELECT valor_total FROM lerbem_etapa3_demo.venda WHERE id_venda=1",
+      "esperado": "127.70"
+    },
+    {
+      "descricao": "Todas as vendas conferem com itens e descontos",
+      "sql": "SELECT COUNT(*) FROM lerbem_etapa3_demo.venda v WHERE v.valor_total <> (SELECT SUM(i.subtotal) FROM lerbem_etapa3_demo.item_venda i WHERE i.id_venda=v.id_venda)-v.desconto_aplicado",
+      "esperado": "0"
+    }
+  ]
+}
